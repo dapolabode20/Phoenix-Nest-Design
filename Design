@@ -1,0 +1,798 @@
+# Phoenix Nest Platform
+
+## Draft UI/UX Design & Backend Reference for Developers
+
+---
+
+## 1. Product Goal (One‑liner)
+
+A matchmaking platform that intelligently connects startups/SMEs with suitable investors using a weighted compatibility algorithm, while Phoenix Nest mediates, verifies, and earns a 2% equity stake on funded startups.
+
+---
+
+## 2. User Roles
+
+### A. Startup / SME
+
+* Founder / Co‑founder
+* Authorized Company Representative
+
+### B. Investor
+
+* Angel Investor
+* VC / PE Firm
+* Corporate Investor
+* Syndicate / Family Office
+
+### C. Phoenix Nest Admin
+
+* Platform Admin
+* Verification & Compliance Officer
+* Deal & Mediation Manager
+
+---
+
+## 3. High‑Level User Journey
+
+### Startup Journey
+
+1. Landing Page → Register
+2. Email / Phone Verification
+3. Startup Profile Creation
+4. Document & Media Upload
+5. Verification (BVN + Manual Review)
+6. Subscription Payment (£10/month)
+7. Matching Dashboard
+8. Investor Match → Communication → Deal Mediation
+9. Funding Outcome → Equity Allocation → Portfolio Tracking
+
+### Investor Journey
+
+1. Landing Page → Register
+2. Investor Profile Setup
+3. Verification & Compliance
+4. Preference & Criteria Setup
+5. Match Results Dashboard
+6. Startup Review
+7. Communication & Due Diligence
+8. Funding Agreement
+
+---
+
+## 4. Information Architecture (UI Pages)
+
+### Public Pages
+
+* Home
+* How It Works
+* For Startups
+* For Investors
+* Pricing
+* Events & Conferences
+* Login / Register
+
+---
+
+## 5. Auth & Onboarding Screens
+
+### 5.1 Registration
+
+* Role Selection: [ Startup | Investor ]
+* Name / Email / Phone
+* Password
+* Accept Terms & Conditions
+
+### 5.2 Verification
+
+* Email OTP
+* Phone OTP
+* BVN Input (Startups & Nigerian Investors)
+* Document Upload (ID, CAC, Fund Proof)
+
+---
+
+## 6. Startup Dashboard (UI Draft)
+
+### Sidebar Navigation
+
+* Overview
+* My Profile
+* Documents
+* Matches
+* Messages
+* Funding Status
+* Events & Training
+* Subscription & Billing
+* Settings
+
+### 6.1 Startup Profile Structure (Core Matching Data)
+
+**A. Traction**
+
+* Revenue (MRR / ARR)
+* User Growth Rate
+* Customers / Users Count
+* Partnerships
+
+**B. Plan**
+
+* Business Model
+* Go‑to‑Market Strategy
+* Revenue Streams
+* Cost Structure
+
+**C. Vision**
+
+* Problem Statement
+* Long‑term Vision
+* Impact Statement
+
+**D. Picture**
+
+* Team Profiles
+* Product Screenshots
+* Pitch Deck Cover
+
+**E. Proof**
+
+* CAC Registration
+* Financial Statements
+* Letters of Intent
+* Pilot Results
+
+**F. Other Metrics**
+
+* Market Size (TAM, SAM, SOM)
+* Competitive Advantage
+* Risks & Mitigation
+
+---
+
+## 7. Investor Dashboard (UI Draft)
+
+### Sidebar Navigation
+
+* Overview
+* Investment Preferences
+* Matches
+* Messages
+* Portfolio
+* Events
+* Settings
+
+### 7.1 Investor Profile Structure
+
+**A. Investor Type**
+
+* Angel
+* VC
+* Corporate
+* Syndicate
+
+**B. Sector Focus**
+
+* Fintech
+* Healthtech
+* Agritech
+* Energy
+* AI / SaaS
+
+**C. Stage Preference**
+
+* Idea
+* MVP
+* Traction
+* Growth
+
+**D. Years of Investment Experience**
+
+**E. Plan & Proof**
+
+* Investment Thesis
+* Ticket Size Range
+* Past Investments
+* Fund Size / Proof of Funds
+
+**F. Communication Preferences**
+
+* Frequency
+* Mode (Chat / Video / Physical)
+
+---
+
+## 8. Matching Engine – UX Representation
+
+### Match Results Page
+
+* Startup / Investor Card
+
+  * Match Percentage (e.g. 92%)
+  * Key Matching Factors
+  * Risk Flags
+  * CTA: View Profile | Request Meeting
+
+### Match Rules (Visible to Users)
+
+* 90%+ → Automatic Intro & Chat Enabled
+* 75–89% → Request Approval
+* <75% → Incubator / Improvement Recommendation
+
+---
+
+## 9. Messaging & Mediation UI
+
+### Chat Interface
+
+* Encrypted Messaging
+* File Sharing
+* Phoenix Nest Mediator Added by Default
+
+### Deal Room
+
+* Term Sheet Upload
+* Equity & Valuation Input
+* Agreement Timeline
+* Digital Acceptance
+
+---
+
+## 10. Events & Training UI
+
+* Upcoming Conferences
+* Startup Bootcamps
+* Investor Demo Days
+* Registration & Attendance Tracking
+
+---
+
+## 11. Backend – Data Model Reference (High Level)
+
+### Core Tables / Collections
+
+**Users**
+
+* id
+* role
+* verification_status
+
+**Startup_Profile**
+
+* traction_score
+* plan_score
+* vision_score
+* proof_score
+* total_score
+
+**Investor_Profile**
+
+* sector_weights
+* stage_weights
+* experience_years
+
+**Matches**
+
+* startup_id
+* investor_id
+* match_percentage
+* status
+
+**Deals**
+
+* valuation
+* equity_shared
+* phoenix_equity (2%)
+* deal_status
+
+---
+
+## 12. Matching Algorithm (Backend Logic Summary)
+
+* Normalize startup metrics (0–100)
+* Normalize investor preferences
+* Apply weighted scoring matrix
+* Run constraint filters (sector, stage)
+* Output compatibility percentage
+* Trigger workflow if ≥90%
+
+---
+
+## 13. Admin Panel (Phoenix Nest)
+
+* User Verification Dashboard
+* Match Override Controls
+* Deal Monitoring
+* Equity Tracking
+* Subscription Management
+* Analytics & Reports
+
+---
+
+## 14. Design Notes for UI/UX
+
+* Clean, investor‑grade aesthetic
+* Card‑based dashboards
+* Match % always visible
+* Trust indicators (verified badges)
+* Mobile‑first responsive design
+
+---
+
+## 15. Figma Wireframe Blueprint (Frame-by-Frame)
+
+---
+
+## FRAME-BY-FRAME DETAILED UI DESIGNS (DEV-READY)
+
+Each frame below includes **layout grid, components, IDs, and state logic** so backend developers can bind APIs directly.
+
+---
+
+## FRAME 1: Landing Page
+
+**Grid:** 12-column, max-width 1200px
+
+**Components:**
+
+* `NavBar/Public`
+* `Hero/Primary`
+* `Card/HowItWorks`
+* `CTA/Button`
+* `Footer`
+
+**Data Hooks:**
+
+* CTA routes → `/register?role=startup` | `/register?role=investor`
+
+---
+
+## FRAME 2: Role Selection
+
+**Layout:** Centered cards (2-column)
+
+**Components:**
+
+* `Card/RoleSelector`
+* `Button/Primary`
+
+**State:**
+
+* role = ENUM(startup, investor)
+
+---
+
+## FRAME 3: Registration
+
+**Layout:** Single column form
+
+**Components:**
+
+* `Form/AuthRegister`
+* `Input/Text`
+* `Input/Password`
+* `Checkbox/Terms`
+
+**API:** `POST /auth/register`
+
+---
+
+## FRAME 4: Verification
+
+**Layout:** Tabbed container
+
+**Components:**
+
+* `Tabs/Verification`
+* `Input/BVN`
+* `Upload/Document`
+* `Status/VerificationBadge`
+
+**API:** `POST /verify/bvn`, `POST /verify/docs`
+
+---
+
+## FRAME 5: Startup Dashboard – Overview
+
+**Layout:** Sidebar + main grid
+
+**Components:**
+
+* `Nav/SidebarStartup`
+* `Card/ProfileCompletion`
+* `Card/MatchReadiness`
+* `List/RecentMatches`
+
+**API:** `GET /startup/overview`
+
+---
+
+## FRAME 6: Startup Profile (Stepper)
+
+**Layout:** Horizontal stepper + form panel
+
+**Components:**
+
+* `Stepper/Profile`
+* `Form/StartupTraction`
+* `Upload/PitchDeck`
+
+**API:** `PUT /startup/profile/{section}`
+
+---
+
+## FRAME 7: Investor Dashboard – Overview
+
+**Layout:** Sidebar + metrics cards
+
+**Components:**
+
+* `Nav/SidebarInvestor`
+* `Card/ActiveMatches`
+* `Card/PortfolioSummary`
+
+**API:** `GET /investor/overview`
+
+---
+
+## FRAME 8: Investor Preferences
+
+**Layout:** Form + sliders
+
+**Components:**
+
+* `Form/InvestorPreferences`
+* `Select/Sector`
+* `Slider/TicketSize`
+
+**API:** `PUT /investor/preferences`
+
+---
+
+## FRAME 9: Matches Page
+
+**Layout:** Card grid (3-column)
+
+**Components:**
+
+* `Card/MatchResult`
+* `Badge/MatchPercentage`
+* `Button/RequestMeeting`
+
+**API:** `GET /matches`
+
+---
+
+## FRAME 10: Profile Detail View
+
+**Layout:** Header + tabs
+
+**Components:**
+
+* `Header/Profile`
+* `Tabs/ProfileDetail`
+* `Button/StartConversation`
+
+**API:** `GET /profile/{id}`
+
+---
+
+## FRAME 11: Messaging & Mediation
+
+**Layout:** 3-panel chat
+
+**Components:**
+
+* `Chat/List`
+* `Chat/Conversation`
+* `Panel/MediatorNotes`
+
+**API:** `GET /messages`, `POST /messages`
+
+---
+
+## FRAME 12: Deal Room
+
+**Layout:** Form + summary panel
+
+**Components:**
+
+* `Form/DealTerms`
+* `Bar/EquitySplit`
+* `Upload/TermSheet`
+
+**API:** `POST /deals`, `PUT /deals/{id}`
+
+---
+
+## FRAME 13: Funding Outcome
+
+**Layout:** Status-focused cards
+
+**Components:**
+
+* `Status/FundingState`
+* `CTA/CrowdFund`
+* `CTA/Incubator`
+
+**API:** `GET /deals/{id}/status`
+
+---
+
+## FRAME 14: Events & Training
+
+**Layout:** Filter + card list
+
+**Components:**
+
+* `Filter/EventType`
+* `Card/Event`
+
+**API:** `GET /events`
+
+---
+
+## FRAME 15: Admin Panel
+
+**Layout:** Sidebar + tables
+
+**Components:**
+
+* `Nav/SidebarAdmin`
+* `Table/Verification`
+* `Toggle/MatchOverride`
+
+**API:** `GET /admin/users`, `PUT /admin/match`
+
+---
+
+**Sidebar:**
+
+* User Verification
+* Matches Control
+* Deals
+* Equity Tracker
+* Subscriptions
+* Analytics
+
+**Key Admin Views:**
+
+* Match Override
+* Verification Approval
+* Deal Monitoring
+
+---
+
+## 16. Figma Design System Notes
+
+* Grid: 12-column
+* Buttons: Primary / Secondary
+* Colors: Trust Blue, Phoenix Gold
+* Components: Cards, Badges, Sliders
+* Icons: Lucide / Feather
+
+---
+
+## 17. Handoff Notes for Figma
+
+* One page = one frame
+* Use auto-layout everywhere
+* Components reusable across Startup & Investor views
+* Mobile variants for all dashboards
+
+---
+
+*This wireframe blueprint can be directly recreated in Figma without ambiguity.*
+
+---
+
+## 18. Phoenix Nest – Figma Component Library (Design System)
+
+### 18.1 Foundations
+
+**Colors**
+
+* Primary (Trust Blue): #0A2A5E
+* Secondary (Phoenix Gold): #F5A623
+* Success: #1FBF75
+* Warning: #F2994A
+* Error: #EB5757
+* Neutral 900–100: #111827 → #F9FAFB
+
+**Typography**
+
+* Font: Inter
+* H1: 40px / Semibold
+* H2: 32px / Semibold
+* H3: 24px / Medium
+* Body: 14–16px / Regular
+* Caption: 12px
+
+**Spacing System**
+
+* 4 / 8 / 12 / 16 / 24 / 32 / 48
+
+---
+
+### 18.2 Core Components
+
+**Buttons** (Auto‑layout)
+
+* Primary
+* Secondary
+* Outline
+* Destructive
+* Disabled
+
+**Inputs**
+
+* Text Input
+* Textarea
+* Password Input
+* Number Input
+* Search Field
+
+**Selectors**
+
+* Dropdown
+* Multi‑Select Chips
+* Checkbox
+* Radio Button
+* Toggle Switch
+
+**Feedback**
+
+* Toast (Success / Error / Info)
+* Inline Validation Message
+* Progress Bar
+* Loader / Spinner
+
+---
+
+### 18.3 Cards & Containers
+
+**Card – Base**
+
+* Shadow: soft
+* Radius: 16px
+* Padding: 16–24px
+
+**Startup Card**
+
+* Logo
+* Name
+* Match % Badge
+* CTA Buttons
+
+**Investor Card**
+
+* Investor Type
+* Sector Tags
+* Experience
+
+**Metric Card**
+
+* Value
+* Label
+* Trend Indicator
+
+---
+
+### 18.4 Navigation Components
+
+**Top Navigation Bar**
+
+* Logo
+* Menu Links
+* Auth Buttons
+
+**Sidebar Navigation**
+
+* Icon + Label
+* Active State
+* Collapsible
+
+**Breadcrumbs**
+
+---
+
+### 18.5 Match & Algorithm UI
+
+**Match Percentage Badge**
+
+* ≥90% Green
+* 75–89% Amber
+* <75% Grey
+
+**Match Breakdown Bar**
+
+* Traction
+* Sector Fit
+* Stage Fit
+* Risk
+
+---
+
+### 18.6 Forms & Steppers
+
+**Stepper Component**
+
+* Completed
+* Active
+* Pending
+
+**Upload Component**
+
+* Drag & Drop
+* File Preview
+* Status Indicator
+
+---
+
+### 18.7 Messaging & Deal Components
+
+**Chat Bubble**
+
+* User
+* Investor
+* Phoenix Nest Mediator
+
+**Deal Term Row**
+
+* Label
+* Editable Value
+
+**Equity Split Bar**
+
+* Startup
+* Investor
+* Phoenix Nest (2%)
+
+---
+
+### 18.8 Tables & Data Display
+
+**Table**
+
+* Sortable Headers
+* Status Pill
+* Row Actions
+
+**Empty States**
+
+* No Matches
+* No Messages
+* Incomplete Profile
+
+---
+
+### 18.9 Admin‑Only Components
+
+* Verification Badge
+* Approval Buttons
+* Override Toggle
+* Analytics Chart Card
+
+---
+
+## 19. Figma Library Structure (How to Organize)
+
+* 📁 Foundations
+* 📁 Buttons
+* 📁 Inputs & Forms
+* 📁 Cards
+* 📁 Navigation
+* 📁 Match Engine
+* 📁 Messaging & Deals
+* 📁 Admin
+
+---
+
+## 20. Developer & Designer Handoff Rules
+
+* All components use Auto‑Layout
+* Variants used instead of duplicates
+* Tokens mapped to backend states
+* Naming convention: Component / Variant / State
+
+---
+
+*This component library enables rapid scaling, consistency, and clean frontend–backend integration.*
